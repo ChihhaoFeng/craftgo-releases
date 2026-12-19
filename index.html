@@ -296,22 +296,59 @@
   </div>
 
   <script>
-    (function () {
-      const params = new URLSearchParams(location.search);
-      const qOs = (params.get('os') || '').toLowerCase();
-      const ua = (navigator.userAgent || '') + ' ' + (navigator.platform || '');
-      let target = 'win';
-      if (qOs === 'mac-arm64' || qOs === 'mac') target = 'mac-arm64';
-      else if (qOs === 'mac-x64') target = 'mac-x64';
-      else if (qOs === 'win') target = 'win';
-      else if (/mac/i.test(ua)) target = 'mac-arm64';
+    (async function () {
+      async function detectPlatformTarget() {
+        const params = new URLSearchParams(location.search);
+        const qOs = (params.get('os') || '').toLowerCase();
+        if (qOs === 'win') return { target: 'win', reason: '' };
+        if (qOs === 'mac-arm64') return { target: 'mac-arm64', reason: '' };
+        if (qOs === 'mac-x64') return { target: 'mac-x64', reason: '' };
 
-      const card = document.getElementById('card-' + target);
-      const btn = document.getElementById('btn-' + target);
-      const pill = document.getElementById('pill-' + target);
-      if (card) card.classList.add('recommended');
-      if (btn) { btn.classList.remove('btn-ghost'); btn.classList.add('btn-primary'); }
-      if (pill) pill.textContent = '推荐 · 当前系统';
+        const ua = (navigator.userAgent || '') + ' ' + (navigator.platform || '');
+        if (!/mac/i.test(ua)) return { target: 'win', reason: '' };
+
+        // On macOS, UA always says "Intel Mac OS X" even on M-series Macs.
+        // Detect real CPU arch via Client Hints (Chrome/Edge) first, then WebGL GPU renderer (Safari/Firefox).
+        try {
+          if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+            const hints = await navigator.userAgentData.getHighEntropyValues(['architecture']);
+            const arch = String(hints?.architecture || '').toLowerCase();
+            if (arch === 'arm') return { target: 'mac-arm64', reason: '已识别：Apple Silicon 芯片' };
+            if (arch === 'x86') return { target: 'mac-x64', reason: '已识别：Intel 芯片' };
+          }
+        } catch {}
+
+        try {
+          const canvas = document.createElement('canvas');
+          const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+          if (gl) {
+            const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+            const renderer = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER) || '');
+            if (/apple\s*(m\d|gpu)/i.test(renderer)) return { target: 'mac-arm64', reason: '已识别：Apple Silicon 芯片' };
+            if (/(intel|amd|radeon|nvidia)/i.test(renderer)) return { target: 'mac-x64', reason: '已识别：Intel 芯片' };
+          }
+        } catch {}
+
+        // If browser strictly blocks arch & GPU info, highlight both Mac cards instead of guessing wrong
+        return { target: 'mac-both', reason: '请按本机芯片选择' };
+      }
+
+      const detected = await detectPlatformTarget();
+      const applyHighlight = (id, label) => {
+        const card = document.getElementById('card-' + id);
+        const btn = document.getElementById('btn-' + id);
+        const pill = document.getElementById('pill-' + id);
+        if (card) card.classList.add('recommended');
+        if (btn) { btn.classList.remove('btn-ghost'); btn.classList.add('btn-primary'); }
+        if (pill) pill.textContent = label || '推荐 · 当前系统';
+      };
+
+      if (detected.target === 'mac-both') {
+        applyHighlight('mac-arm64', 'M1–M4 芯片');
+        applyHighlight('mac-x64', 'Intel 芯片');
+      } else {
+        applyHighlight(detected.target, detected.reason || '推荐 · 当前系统');
+      }
 
       // Auto-sync latest GitHub release so future versions update automatically
       fetch('https://api.github.com/repos/ChihhaoFeng/craftgo-releases/releases/latest', {
