@@ -225,7 +225,7 @@
     </div>
 
     <section class="hero">
-      <p class="eyebrow" id="release-eyebrow">CRAFTGO DESKTOP CLIENT · v0.3.3</p>
+      <p class="eyebrow" id="release-eyebrow">CRAFTGO DESKTOP CLIENT · v0.3.4</p>
       <h1>下载 CraftGo 桌面客户端</h1>
       <p class="sub">
         本页面与安装包均托管在官方 HTTPS 安全通道，可放心直接下载。支持一键装好 Mod、拉起 Minecraft、F8 语音指挥，以及网页端一键免登直连（<code>craftgo://</code>）。
@@ -238,8 +238,8 @@
             <span class="pill" id="pill-win">免安装</span>
           </div>
           <p>解压后双击 <code>CraftGo.exe</code> 即用，自动兼容微软商店官方版 / HMCL / PCL2 / Prism 启动器。</p>
-          <div class="meta" id="meta-win">v0.3.3 · 166.2 MB · HTTPS</div>
-          <a class="btn btn-ghost" id="btn-win" href="https://github.com/ChihhaoFeng/craftgo-releases/releases/download/client-v0.3.3/CraftGo-Desktop-win-x64.zip">
+          <div class="meta" id="meta-win">v0.3.4 · 166.2 MB · HTTPS</div>
+          <a class="btn btn-ghost" id="btn-win" href="https://github.com/ChihhaoFeng/craftgo-releases/releases/download/client-v0.3.4/CraftGo-Desktop-win-x64.zip">
             ⬇️ 立即下载 Windows 版
           </a>
         </article>
@@ -250,8 +250,8 @@
             <span class="pill" id="pill-mac-arm64">Apple Silicon</span>
           </div>
           <p>适用于 M1 / M2 / M3 / M4 芯片 Mac。解压后将 <code>CraftGo.app</code> 拖入「应用程序」文件夹。</p>
-          <div class="meta" id="meta-mac-arm64">v0.3.3 · 113.3 MB · HTTPS</div>
-          <a class="btn btn-ghost" id="btn-mac-arm64" href="https://github.com/ChihhaoFeng/craftgo-releases/releases/download/client-v0.3.3/CraftGo-Desktop-mac-arm64.zip">
+          <div class="meta" id="meta-mac-arm64">v0.3.4 · 113.3 MB · HTTPS</div>
+          <a class="btn btn-ghost" id="btn-mac-arm64" href="https://github.com/ChihhaoFeng/craftgo-releases/releases/download/client-v0.3.4/CraftGo-Desktop-mac-arm64.zip">
             ⬇️ 立即下载 Apple 芯片版
           </a>
         </article>
@@ -262,8 +262,8 @@
             <span class="pill" id="pill-mac-x64">Intel x64</span>
           </div>
           <p>适用于 Intel 处理器 Mac。首次打开如遇系统提示未验证开发者，请右键 <code>CraftGo.app</code> → 打开。</p>
-          <div class="meta" id="meta-mac-x64">v0.3.3 · 120.2 MB · HTTPS</div>
-          <a class="btn btn-ghost" id="btn-mac-x64" href="https://github.com/ChihhaoFeng/craftgo-releases/releases/download/client-v0.3.3/CraftGo-Desktop-mac-x64.zip">
+          <div class="meta" id="meta-mac-x64">v0.3.4 · 120.2 MB · HTTPS</div>
+          <a class="btn btn-ghost" id="btn-mac-x64" href="https://github.com/ChihhaoFeng/craftgo-releases/releases/download/client-v0.3.4/CraftGo-Desktop-mac-x64.zip">
             ⬇️ 立即下载 Intel Mac 版
           </a>
         </article>
@@ -288,7 +288,7 @@
     <div class="foot">
       <span>CraftGo Studio · Official Binary Releases</span>
       <div>
-        <a id="sha-link" href="https://github.com/ChihhaoFeng/craftgo-releases/releases/download/client-v0.3.3/SHA256SUMS.txt" target="_blank" rel="noopener">查看 SHA-256 校验和</a>
+        <a id="sha-link" href="https://github.com/ChihhaoFeng/craftgo-releases/releases/download/client-v0.3.4/SHA256SUMS.txt" target="_blank" rel="noopener">查看 SHA-256 校验和</a>
         &nbsp;·&nbsp;
         <a href="https://github.com/ChihhaoFeng/craftgo-releases/releases" target="_blank" rel="noopener">全部历史版本 ↗</a>
       </div>
@@ -355,7 +355,7 @@
         headers: { 'Accept': 'application/vnd.github+json' }
       }).then(r => r.ok ? r.json() : null).then(rel => {
         if (!rel || !Array.isArray(rel.assets)) return;
-        const ver = String(rel.tag_name || '').replace(/^client-v?/i, '') || '0.3.3';
+        const ver = String(rel.tag_name || '').replace(/^client-v?/i, '') || '0.3.4';
         const eb = document.getElementById('release-eyebrow');
         if (eb) eb.textContent = 'CRAFTGO DESKTOP CLIENT · v' + ver;
         const find = name => rel.assets.find(a => a.name === name);
